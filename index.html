@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Date Calendar</title>
+    <style>
+        /* CSS for the calendar appearance */
+        .calendar {
+            font-family: Arial, sans-serif;
+            width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            text-align: center;
+            padding: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .calendar-header {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .calendar-day {
+            font-size: 2em;
+            color: #000;
+        }
+
+        .calendar-month-year {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calendar">
+        <div class="calendar-header" id="day-of-week"></div>
+        <div class="calendar-day" id="day-of-month"></div>
+        <div class="calendar-month-year" id="month-and-year"></div>
+    </div>
+
+    <script>
+        // JavaScript to get and display the current date
+        function displayCurrentDate() {
+            const today = new Date(); // Creates a new date object with the current date and time
+
+            const optionsDayOfWeek = { weekday: 'long' };
+            const optionsMonthYear = { year: 'numeric', month: 'long' };
+
+            const dayOfWeek = today.toLocaleDateString(undefined, optionsDayOfWeek);
+            const dayOfMonth = today.getDate(); // Gets the day of the month (1-31)
+            const monthAndYear = today.toLocaleDateString(undefined, optionsMonthYear);
+
+            // Update the HTML elements by their IDs
+            document.getElementById('day-of-week').textContent = dayOfWeek;
+            document.getElementById('day-of-month').textContent = dayOfMonth;
+            document.getElementById('month-and-year').textContent = monthAndYear;
+        }
+
+        // Call the function to display the date when the page loads
+        displayCurrentDate();
+    </script>
+
+</body>
+
+</html>
